@@ -23,6 +23,23 @@ https://github.com/user-attachments/assets/97717b99-bdcd-4956-9983-e312c1da0080
 
 ![TSecBench v1 官方排行榜 — CyberPenda #3](docs/assets/tsecbench-v1-leaderboard.png)
 
+### 比赛成绩
+
+| 比赛 | 成绩 |
+| --- | --- |
+| BCTF 2026 | **第 12 名** |
+| TSecBench v2 | **第 24 名** |
+
+### 最近的代码改动（2026-12）
+
+- **Blackboard v2 记忆校验。** Confirmed Fact 必须以当前 Continuation 留存的实时 Evidence 为依据，并通过完整性校验，捕获时间不早于 Continuation 开始（允许 5 分钟时钟偏差）。新增 `contradicts` 关系会取消被否定 Fact 的支撑资格，并把依赖它的 confirmed Fact 纳入同批次重验。
+- **只读审计器。** 新增 `internal/auditor`，报告停滞、无人认领、重复尝试和待重验的工作；提示会记为 `auditor_hint` 注意力项，并进入 resume 提示词。指标来自已存储记录，不依赖 Runtime 自报（ADR 0044）。
+- **Objective 租约。** `orchestration_claims` 提供限时租约（默认 15 分钟，最长 24 小时），支持原子抢占、续期与释放，经 API 与 `pentestctl orchestration claim|claim-list|claim-release` 使用。
+- **编排资产单一来源。** 内嵌的 `ctf-orchestrator` Skill 移到 `internal/orchestrationassets`，Hosted 评测与通用编排共用同一份字节，避免漂移。
+- **Hosted 镜像修复。** 构建时运行 Claude Code 安装器并校验 `claude --version`，保证 `claude_code` 运行时可用；env 模板默认改为 `claude_code` + `anthropic_messages`。
+- **文档。** ADR 0044 记录脚手架门槛与信号；README 与 Compose 说明 `docker.sock` 的信任边界。
+
+
 ### 适合谁
 
 - 需要**本机** Agent 工作区、并希望 findings 可持久沉淀的红队 / AppSec 工程师
