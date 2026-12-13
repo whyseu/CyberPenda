@@ -22,6 +22,23 @@ Run config recorded on the board: `deepseek-v4.1-flash-expires-on-0910` · wall 
 
 ![TSecBench v1 official leaderboard — CyberPenda #3](docs/assets/tsecbench-v1-leaderboard.png)
 
+### Competition results
+
+| Competition | Result |
+| --- | --- |
+| BCTF 2026 | **#12** |
+| TSecBench v2 | **#24** |
+
+### Recent code changes (2026-12)
+
+- **Blackboard v2 memory validation.** A confirmed Fact now needs live Evidence retained by the confirming Continuation, with integrity checks and a capture time no earlier than the Continuation start (5-minute clock allowance). A `contradicts` relationship removes the disputed Fact as a support basis and forces dependent confirmed Facts into same-batch revalidation.
+- **Read-only Auditor.** The new `internal/auditor` package reports stalled, unclaimed, repetitive, and revalidation-due work. Hints become `auditor_hint` attention items and reach resume prompts. Metrics come from stored records, not Runtime self-report (ADR 0044).
+- **Objective claims.** `orchestration_claims` adds time-bounded leases (15 minutes by default, 24 hours at most) with atomic take-over, renewal, and release through the API and `pentestctl orchestration claim|claim-list|claim-release`.
+- **One orchestration asset source.** The embedded `ctf-orchestrator` Skill now lives in `internal/orchestrationassets`, shared by Hosted evaluation and general orchestration so the two cannot drift.
+- **Hosted image fix.** The build runs the Claude Code installer and checks `claude --version`, so the `claude_code` runtime starts. The env template now defaults to `claude_code` with `anthropic_messages`.
+- **Docs.** ADR 0044 records the scaffolding gates and signals; README and Compose explain the `docker.sock` trust boundary.
+
+
 ### Who it's for
 
 - Red team / AppSec engineers who want an **on-machine** agent workspace with durable findings
